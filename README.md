@@ -52,3 +52,20 @@ pnpm build
 ```
 
 > **Windows PowerShell Note:** If PowerShell execution policy restricts `.ps1` scripts, run `pnpm.cmd dev` or `npm.cmd run dev`.
+
+## Deploying to Vercel
+
+This project is pre-configured for **Vercel** (Nuxt 4 + Nitro `vercel` preset + `@nuxt/image` Vercel Image Optimization + `vercel.json`):
+
+1. **Git Integration (Recommended):**
+   - Push the repository to GitHub/GitLab/Bitbucket and import it in [Vercel](https://vercel.com/new).
+   - Vercel automatically detects `vercel.json` (`framework: "nuxtjs"`, `pnpm install --frozen-lockfile`, `pnpm build`).
+   - Add public environment variables (`NUXT_PUBLIC_BRAND_NAME`, `NUXT_PUBLIC_DEFAULT_CURRENCY`, `NUXT_PUBLIC_SITE_URL`) in Vercel Project Settings as needed.
+2. **Vercel CLI:**
+   ```bash
+   npx vercel
+   # Or deploy a verified production build:
+   npx vercel --prod
+   ```
+3. **Health Check:**
+   - Verify serverless Nitro routing after deployment at `GET /api/health`.

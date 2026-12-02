@@ -93,14 +93,14 @@ onBeforeUnmount(() => {
     class="relative border-t border-espresso/10 bg-ivory"
     aria-label="Cinematic Ethiopian Fashion Runway"
   >
-    <!-- Desktop Scroll-Driven Perspective Depth Promenade (3 Non-Overlapping Zones) -->
+    <!-- Desktop Scroll-Driven Perspective Depth Promenade (Full-Height Stage) -->
     <div
       v-if="!prefersReducedMotion"
       ref="stageRef"
       class="relative hidden h-[100dvh] w-full overflow-hidden lg:grid lg:grid-cols-12"
     >
-      <!-- Left 9 Columns: Structured Top Header + Unobstructed Runway Promenade + Clean Bottom Bar -->
-      <div class="relative col-span-9 grid h-full grid-rows-[auto_1fr_auto] overflow-hidden px-8 pt-22 pb-5 xl:px-12">
+      <!-- Left 9 Columns: Full-Height Perspective Promenade Canvas -->
+      <div class="relative col-span-9 h-full overflow-hidden">
         <!-- Ambient Scene Radial Glow -->
         <div
           class="pointer-events-none absolute inset-0 transition-all duration-700"
@@ -108,27 +108,25 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         />
 
-        <!-- Zone 1 (Top): Editorial Collection Header -->
-        <header class="relative z-20 flex items-end justify-between gap-6 border-b border-espresso/10 pb-3">
-          <div>
-            <p class="editorial-kicker text-gold-dark">
-              Scroll Runway Promenade
-            </p>
-            <h2 class="mt-1 font-display text-2xl tracking-wide text-espresso uppercase xl:text-3xl">
-              {{ activeScene.collectionName }}
-            </h2>
-          </div>
-          <p class="hidden max-w-sm text-right text-xs leading-relaxed text-espresso-muted xl:block">
+        <!-- Top-Left Editorial Collection Header (Clear of trailing smaller looks) -->
+        <header class="pointer-events-none absolute top-22 left-8 z-20 max-w-[290px] xl:left-12 xl:max-w-[330px]">
+          <p class="editorial-kicker text-gold-dark">
+            Scroll Runway Promenade
+          </p>
+          <h2 class="mt-1.5 font-display text-2xl tracking-wide text-espresso uppercase xl:text-3xl">
+            {{ activeScene.collectionName }}
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-espresso-muted">
             Handspun Ethiopian cotton and luminous tibeb artistry stepping forward across five
             silhouettes.
           </p>
         </header>
 
-        <!-- Zone 2 (Middle): Clean, Unobstructed Horizontal Depth-Promenade Stage -->
-        <div class="relative my-3 flex min-h-0 w-full items-end justify-center overflow-hidden pb-3">
+        <!-- Full-Height Stage: Large Foreground & Perspective Depth Models -->
+        <div class="absolute inset-x-0 top-16 bottom-6 flex items-end justify-center">
           <!-- Perspective Runway Baseline -->
           <div
-            class="pointer-events-none absolute inset-x-0 bottom-2.5 h-[1px] bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+            class="pointer-events-none absolute inset-x-0 bottom-3 h-[1px] bg-gradient-to-r from-transparent via-gold/45 to-transparent"
             aria-hidden="true"
           />
 
@@ -136,7 +134,7 @@ onBeforeUnmount(() => {
             v-for="(scene, index) in runwayScenes"
             :key="scene.id"
             data-runway-model
-            class="absolute bottom-2 aspect-[3/4] h-[94%] max-h-[580px] origin-bottom cursor-pointer will-change-transform"
+            class="absolute bottom-2 aspect-[3/4] h-[78vh] max-h-[820px] origin-bottom cursor-pointer will-change-transform xl:h-[82vh]"
             @click="handleSelectScene(index)"
           >
             <RunwayModel
@@ -149,14 +147,17 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Zone 3 (Bottom): Look Title, Pricing, CTAs & Progress Scrub Controls -->
-        <div class="relative z-20 flex flex-wrap items-end justify-between gap-6 border-t border-espresso/10 pt-3.5">
+        <!-- Bottom-Left Look Title, Pricing & CTAs (Sits cleanly below elevated left looks) -->
+        <div class="absolute bottom-5 left-8 z-20 max-w-[330px] rounded-xs bg-ivory/85 px-3 py-2 backdrop-blur-xs xl:left-12">
           <RunwayProductInfo
             :scene="activeScene"
             :total-scenes="runwayScenes.length"
             compact
           />
+        </div>
 
+        <!-- Bottom-Right Progress Scrub Controls -->
+        <div class="absolute right-8 bottom-6 z-20">
           <RunwayProgressIndicator
             :scenes="runwayScenes"
             :active-index="activeIndex"

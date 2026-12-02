@@ -19,18 +19,18 @@ interface DepthSample {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 /**
- * Computes perspective promenade coordinates for a model at relative offset `i - virtualIndex`.
- * All models anchor to the bottom floor (`origin-bottom`) and step forward diagonally from left-rear
- * to front-right without murky background overlap or text collisions.
+ * Computes perspective promenade coordinates for large full-height models (`78vh–82vh`).
+ * Trailing models scale down and lift gently along the horizon perspective line so they
+ * sit cleanly in the middle band between the top-left title and bottom-left Look readout.
  */
 function sampleDepthCurve(offset: number): DepthSample {
   if (offset < 0) {
     const past = Math.min(1, Math.abs(offset))
     return {
-      xPercent: lerp(42, 160, past),
+      xPercent: lerp(46, 155, past),
       yPercent: lerp(0, 2, past),
       scale: lerp(1.0, 1.08, past),
-      opacity: Math.max(0, 1 - past / 0.65),
+      opacity: Math.max(0, 1 - past / 0.62),
       blur: past * 2.5,
       zIndex: 60,
     }
@@ -38,11 +38,11 @@ function sampleDepthCurve(offset: number): DepthSample {
 
   if (offset <= 1) {
     return {
-      xPercent: lerp(42, -32, offset),
-      yPercent: lerp(0, -3.5, offset),
-      scale: lerp(1.0, 0.78, offset),
-      opacity: lerp(1.0, 0.88, offset),
-      blur: lerp(0, 0.6, offset),
+      xPercent: lerp(46, -24, offset),
+      yPercent: lerp(0, -8, offset),
+      scale: lerp(1.0, 0.7, offset),
+      opacity: lerp(1.0, 0.9, offset),
+      blur: lerp(0, 0.5, offset),
       zIndex: Math.round(lerp(50, 40, offset)),
     }
   }
@@ -50,11 +50,11 @@ function sampleDepthCurve(offset: number): DepthSample {
   if (offset <= 2) {
     const t = offset - 1
     return {
-      xPercent: lerp(-32, -88, t),
-      yPercent: lerp(-3.5, -6.5, t),
-      scale: lerp(0.78, 0.58, t),
-      opacity: lerp(0.88, 0.64, t),
-      blur: lerp(0.6, 1.6, t),
+      xPercent: lerp(-24, -76, t),
+      yPercent: lerp(-8, -17, t),
+      scale: lerp(0.7, 0.48, t),
+      opacity: lerp(0.9, 0.68, t),
+      blur: lerp(0.5, 1.4, t),
       zIndex: Math.round(lerp(40, 30, t)),
     }
   }
@@ -62,22 +62,22 @@ function sampleDepthCurve(offset: number): DepthSample {
   if (offset <= 3) {
     const t = offset - 2
     return {
-      xPercent: lerp(-88, -130, t),
-      yPercent: lerp(-6.5, -9, t),
-      scale: lerp(0.58, 0.42, t),
-      opacity: lerp(0.64, 0.32, t),
-      blur: lerp(1.6, 2.8, t),
+      xPercent: lerp(-76, -112, t),
+      yPercent: lerp(-17, -24, t),
+      scale: lerp(0.48, 0.34, t),
+      opacity: lerp(0.68, 0.36, t),
+      blur: lerp(1.4, 2.4, t),
       zIndex: Math.round(lerp(30, 20, t)),
     }
   }
 
   const t = Math.min(1, offset - 3)
   return {
-    xPercent: lerp(-130, -162, t),
-    yPercent: lerp(-9, -11, t),
-    scale: lerp(0.42, 0.3, t),
-    opacity: lerp(0.32, 0, t),
-    blur: lerp(2.8, 4, t),
+    xPercent: lerp(-112, -138, t),
+    yPercent: lerp(-24, -29, t),
+    scale: lerp(0.34, 0.24, t),
+    opacity: lerp(0.36, 0, t),
+    blur: lerp(2.4, 3.5, t),
     zIndex: 10,
   }
 }

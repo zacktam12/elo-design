@@ -3,6 +3,7 @@
 .output
 .nitro
 .cache
+.vercel
 dist
 
 # Dependencies

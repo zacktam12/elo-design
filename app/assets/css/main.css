@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Color Palette — Harmonized with ELO DESIGN Logo */
+  --color-ivory: #F5F0E8;
+  --color-cream: #EAE2D5;
+  --color-gold: #C8974A;
+  --color-gold-dark: #A67932;
+  --color-espresso: #29231F;
+  --color-espresso-muted: #5C524B;
+  --color-burgundy: #6B0E21;
+  --color-burgundy-dark: #520918;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --spacing-container: 84rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: rgba(200, 151, 74, 0.28);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .editorial-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .editorial-hairline {
+    border-color: rgba(41, 35, 31, 0.12);
+  }
+
+  .surface-cream-card {
+    background-color: var(--color-cream);
+    border: 1px solid rgba(41, 35, 31, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

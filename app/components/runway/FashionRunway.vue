@@ -18,12 +18,12 @@ const activeScene = computed(() => runwayScenes[activeIndex.value] ?? runwayScen
 const ambientGlowClass = computed(() => {
   switch (activeScene.value.accentTone) {
     case 'burgundy':
-      return 'bg-[radial-gradient(circle_at_55%_48%,rgba(107,14,33,0.08),transparent_62%)]'
+      return 'bg-[radial-gradient(circle_at_58%_50%,rgba(107,14,33,0.07),transparent_62%)]'
     case 'gold':
-      return 'bg-[radial-gradient(circle_at_55%_48%,rgba(200,151,74,0.14),transparent_62%)]'
+      return 'bg-[radial-gradient(circle_at_58%_50%,rgba(200,151,74,0.12),transparent_62%)]'
     case 'espresso':
     default:
-      return 'bg-[radial-gradient(circle_at_55%_48%,rgba(41,35,31,0.06),transparent_62%)]'
+      return 'bg-[radial-gradient(circle_at_58%_50%,rgba(41,35,31,0.05),transparent_62%)]'
   }
 })
 
@@ -93,46 +93,50 @@ onBeforeUnmount(() => {
     class="relative border-t border-espresso/10 bg-ivory"
     aria-label="Cinematic Ethiopian Fashion Runway"
   >
-    <!-- Desktop Scroll-Driven Perspective Depth Promenade -->
+    <!-- Desktop Scroll-Driven Perspective Depth Promenade (3 Non-Overlapping Zones) -->
     <div
       v-if="!prefersReducedMotion"
       ref="stageRef"
       class="relative hidden h-[100dvh] w-full overflow-hidden lg:grid lg:grid-cols-12"
     >
-      <!-- Left 9 Columns: Wide Perspective Runway Canvas -->
-      <div class="relative col-span-9 h-full overflow-hidden">
-        <!-- Ambient Scene Radial Glow & Horizon Line -->
+      <!-- Left 9 Columns: Structured Top Header + Unobstructed Runway Promenade + Clean Bottom Bar -->
+      <div class="relative col-span-9 grid h-full grid-rows-[auto_1fr_auto] overflow-hidden px-8 pt-22 pb-5 xl:px-12">
+        <!-- Ambient Scene Radial Glow -->
         <div
           class="pointer-events-none absolute inset-0 transition-all duration-700"
           :class="ambientGlowClass"
           aria-hidden="true"
         />
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-[16%] h-[1px] bg-gradient-to-r from-transparent via-espresso/10 to-transparent"
-          aria-hidden="true"
-        />
 
-        <!-- Top-Left Editorial Collection Header -->
-        <div class="pointer-events-none absolute top-24 left-8 z-20 max-w-sm xl:left-12">
-          <p class="editorial-kicker text-gold-dark">
-            Scroll Runway Promenade
+        <!-- Zone 1 (Top): Editorial Collection Header -->
+        <header class="relative z-20 flex items-end justify-between gap-6 border-b border-espresso/10 pb-3">
+          <div>
+            <p class="editorial-kicker text-gold-dark">
+              Scroll Runway Promenade
+            </p>
+            <h2 class="mt-1 font-display text-2xl tracking-wide text-espresso uppercase xl:text-3xl">
+              {{ activeScene.collectionName }}
+            </h2>
+          </div>
+          <p class="hidden max-w-sm text-right text-xs leading-relaxed text-espresso-muted xl:block">
+            Handspun Ethiopian cotton and luminous tibeb artistry stepping forward across five
+            silhouettes.
           </p>
-          <h2 class="mt-1.5 font-display text-3xl tracking-wide text-espresso uppercase xl:text-4xl">
-            {{ activeScene.collectionName }}
-          </h2>
-          <p class="mt-2 text-xs leading-relaxed text-espresso-muted xl:text-sm">
-            A study in heritage and poise—handspun Ethiopian cotton and luminous tibeb artistry
-            stepping forward across five silhouettes.
-          </p>
-        </div>
+        </header>
 
-        <!-- Full-Height Stage: Large Continuous Perspective Depth Models -->
-        <div class="absolute inset-x-0 top-16 bottom-10 flex items-center justify-center">
+        <!-- Zone 2 (Middle): Clean, Unobstructed Horizontal Depth-Promenade Stage -->
+        <div class="relative my-3 flex min-h-0 w-full items-end justify-center overflow-hidden pb-3">
+          <!-- Perspective Runway Baseline -->
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-2.5 h-[1px] bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+            aria-hidden="true"
+          />
+
           <div
             v-for="(scene, index) in runwayScenes"
             :key="scene.id"
             data-runway-model
-            class="absolute aspect-[3/4] h-[74vh] max-h-[760px] origin-bottom cursor-pointer will-change-transform xl:h-[78vh]"
+            class="absolute bottom-2 aspect-[3/4] h-[94%] max-h-[580px] origin-bottom cursor-pointer will-change-transform"
             @click="handleSelectScene(index)"
           >
             <RunwayModel
@@ -140,22 +144,19 @@ onBeforeUnmount(() => {
               :scene-number="scene.sceneNumber"
               :collection-name="scene.collectionName"
               :priority="index < 2"
-              seamless
+              :active="activeIndex === index"
             />
           </div>
         </div>
 
-        <!-- Bottom-Left Look Title & CTAs -->
-        <div class="absolute bottom-7 left-8 z-20 xl:left-12">
+        <!-- Zone 3 (Bottom): Look Title, Pricing, CTAs & Progress Scrub Controls -->
+        <div class="relative z-20 flex flex-wrap items-end justify-between gap-6 border-t border-espresso/10 pt-3.5">
           <RunwayProductInfo
             :scene="activeScene"
             :total-scenes="runwayScenes.length"
             compact
           />
-        </div>
 
-        <!-- Bottom-Right Progress Scrub Controls -->
-        <div class="absolute right-8 bottom-7 z-20">
           <RunwayProgressIndicator
             :scenes="runwayScenes"
             :active-index="activeIndex"
@@ -166,7 +167,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Right 3 Columns: Shop-the-Look Synced Sidebar -->
-      <div class="col-span-3">
+      <div class="col-span-3 h-full">
         <RunwayLookSidebar
           :product-slugs="activeScene.relatedProductSlugs"
           :look-label="activeScene.lookLabel"
@@ -207,7 +208,7 @@ onBeforeUnmount(() => {
               class="cursor-pointer border px-3 py-1.5 text-[10px] font-medium tracking-[0.18em] uppercase transition-colors"
               :class="
                 activeIndex === index
-                  ? 'border-espresso bg-espresso text-ivory'
+                  ? 'border-burgundy bg-burgundy text-ivory'
                   : 'border-espresso/20 bg-ivory text-espresso hover:border-gold'
               "
               @click="handleSelectScene(index)"
@@ -239,22 +240,19 @@ onBeforeUnmount(() => {
 
       <!-- Mobile Depth-Peek Stage -->
       <div class="grid items-center gap-8 md:grid-cols-12">
-        <div class="relative flex h-[48vh] min-h-[340px] items-center justify-center overflow-hidden md:col-span-6">
-          <!-- Trailing Ghost Peek on Left -->
+        <div class="relative flex h-[48vh] min-h-[340px] items-end justify-center overflow-hidden pb-2 md:col-span-6">
           <div
             v-if="runwayScenes[activeIndex + 1]"
-            class="pointer-events-none absolute left-2 aspect-[3/4] h-[68%] -translate-y-3 opacity-55 blur-[2px] sm:left-6"
+            class="pointer-events-none absolute bottom-2 left-2 aspect-[3/4] h-[72%] opacity-60 blur-[1px] sm:left-6"
             aria-hidden="true"
           >
             <RunwayModel
               :asset="runwayScenes[activeIndex + 1]!.asset"
               :scene-number="runwayScenes[activeIndex + 1]!.sceneNumber"
               :collection-name="runwayScenes[activeIndex + 1]!.collectionName"
-              seamless
             />
           </div>
 
-          <!-- Active Foreground Model -->
           <Transition
             mode="out-in"
             enter-active-class="transition duration-300 ease-out"
@@ -266,14 +264,14 @@ onBeforeUnmount(() => {
           >
             <div
               :key="activeScene.id"
-              class="relative z-10 aspect-[3/4] h-full max-w-[19rem] translate-x-4 sm:translate-x-6"
+              class="relative z-10 aspect-[3/4] h-[94%] max-w-[19rem] translate-x-4 sm:translate-x-6"
             >
               <RunwayModel
                 :asset="activeScene.asset"
                 :scene-number="activeScene.sceneNumber"
                 :collection-name="activeScene.collectionName"
                 :priority="activeIndex === 0"
-                seamless
+                active
               />
             </div>
           </Transition>

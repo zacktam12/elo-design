@@ -7,32 +7,24 @@ withDefaults(
     sceneNumber: string
     collectionName: string
     priority?: boolean
-    seamless?: boolean
+    active?: boolean
   }>(),
   {
     priority: false,
-    seamless: true,
+    active: false,
   },
 )
 </script>
 
 <template>
-  <figure
-    class="relative flex h-full w-full flex-col items-center justify-end"
-    :class="seamless ? '' : 'overflow-hidden border border-espresso/12 bg-cream'"
-  >
+  <figure class="relative flex h-full w-full flex-col items-center justify-end">
     <div
       data-runway-model-media
-      class="relative h-full w-full will-change-transform"
-      :style="
-        seamless
-          ? {
-              maskImage:
-                'radial-gradient(ellipse 52% 84% at 50% 48%, #000 44%, rgba(0,0,0,0.65) 66%, transparent 94%)',
-              WebkitMaskImage:
-                'radial-gradient(ellipse 52% 84% at 50% 48%, #000 44%, rgba(0,0,0,0.65) 66%, transparent 94%)',
-            }
-          : undefined
+      class="relative h-full w-full overflow-hidden border bg-cream transition-[border-color,box-shadow] duration-500 will-change-transform"
+      :class="
+        active
+          ? 'border-gold/75 shadow-[0_28px_64px_rgba(41,35,31,0.16)]'
+          : 'border-espresso/15 shadow-[0_16px_38px_rgba(41,35,31,0.10)]'
       "
     >
       <video
@@ -58,27 +50,23 @@ withDefaults(
         class="h-full w-full object-cover"
         :class="asset.objectPosition || 'object-top'"
       />
+
+      <!-- Subtle bottom vignette + Look badge -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-espresso/30 via-transparent to-transparent"
+        aria-hidden="true"
+      />
+      <figcaption class="pointer-events-none absolute top-3 left-3 border border-espresso/10 bg-ivory/92 px-2.5 py-1 backdrop-blur-xs">
+        <span class="text-[9px] font-medium tracking-[0.22em] text-burgundy uppercase">
+          Look {{ sceneNumber }}
+        </span>
+      </figcaption>
     </div>
 
-    <!-- Ground Contact Shadow for Perspective Runway Depth -->
+    <!-- Ground Contact Shadow anchored on the runway baseline -->
     <div
-      v-if="seamless"
-      class="pointer-events-none -mt-3 h-4 w-[52%] rounded-full bg-espresso/18 blur-md"
+      class="pointer-events-none -mt-1.5 h-3 w-[68%] rounded-full bg-espresso/16 blur-sm"
       aria-hidden="true"
     />
-
-    <!-- Optional Framed Caption when not in seamless promenade mode -->
-    <figcaption
-      v-if="!seamless"
-      class="pointer-events-none absolute top-4 left-4 flex items-center gap-2 border border-espresso/10 bg-ivory/92 px-3 py-1.5 backdrop-blur-xs"
-    >
-      <span class="text-[10px] font-medium tracking-[0.22em] text-gold-dark uppercase">
-        Look {{ sceneNumber }}
-      </span>
-      <span class="h-2.5 w-[1px] bg-espresso/20" aria-hidden="true" />
-      <span class="text-[10px] tracking-[0.16em] text-espresso uppercase">
-        {{ collectionName }}
-      </span>
-    </figcaption>
   </figure>
 </template>

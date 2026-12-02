@@ -20,30 +20,29 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 /**
  * Computes perspective promenade coordinates for a model at relative offset `i - virtualIndex`.
- * - `offset = 0`: active foreground model (crisp, largest, positioned right-of-center)
- * - `offset > 0`: trailing models stepping forward from behind on the left (smaller, higher, blurred)
- * - `offset < 0`: exiting foreground model gliding past to the right
+ * All models anchor to the bottom floor (`origin-bottom`) and step forward diagonally from left-rear
+ * to front-right without murky background overlap or text collisions.
  */
 function sampleDepthCurve(offset: number): DepthSample {
   if (offset < 0) {
     const past = Math.min(1, Math.abs(offset))
     return {
-      xPercent: lerp(34, 145, past),
-      yPercent: lerp(0, 3, past),
-      scale: lerp(1.0, 1.15, past),
-      opacity: Math.max(0, 1 - past / 0.72),
-      blur: past * 6,
+      xPercent: lerp(42, 160, past),
+      yPercent: lerp(0, 2, past),
+      scale: lerp(1.0, 1.08, past),
+      opacity: Math.max(0, 1 - past / 0.65),
+      blur: past * 2.5,
       zIndex: 60,
     }
   }
 
   if (offset <= 1) {
     return {
-      xPercent: lerp(34, -34, offset),
-      yPercent: lerp(0, -3, offset),
-      scale: lerp(1.0, 0.72, offset),
-      opacity: lerp(1.0, 0.9, offset),
-      blur: lerp(0, 1.4, offset),
+      xPercent: lerp(42, -32, offset),
+      yPercent: lerp(0, -3.5, offset),
+      scale: lerp(1.0, 0.78, offset),
+      opacity: lerp(1.0, 0.88, offset),
+      blur: lerp(0, 0.6, offset),
       zIndex: Math.round(lerp(50, 40, offset)),
     }
   }
@@ -51,11 +50,11 @@ function sampleDepthCurve(offset: number): DepthSample {
   if (offset <= 2) {
     const t = offset - 1
     return {
-      xPercent: lerp(-34, -88, t),
-      yPercent: lerp(-3, -6, t),
-      scale: lerp(0.72, 0.49, t),
-      opacity: lerp(0.9, 0.62, t),
-      blur: lerp(1.4, 4.5, t),
+      xPercent: lerp(-32, -88, t),
+      yPercent: lerp(-3.5, -6.5, t),
+      scale: lerp(0.78, 0.58, t),
+      opacity: lerp(0.88, 0.64, t),
+      blur: lerp(0.6, 1.6, t),
       zIndex: Math.round(lerp(40, 30, t)),
     }
   }
@@ -63,22 +62,22 @@ function sampleDepthCurve(offset: number): DepthSample {
   if (offset <= 3) {
     const t = offset - 2
     return {
-      xPercent: lerp(-88, -128, t),
-      yPercent: lerp(-6, -8, t),
-      scale: lerp(0.49, 0.33, t),
-      opacity: lerp(0.62, 0.24, t),
-      blur: lerp(4.5, 8.5, t),
+      xPercent: lerp(-88, -130, t),
+      yPercent: lerp(-6.5, -9, t),
+      scale: lerp(0.58, 0.42, t),
+      opacity: lerp(0.64, 0.32, t),
+      blur: lerp(1.6, 2.8, t),
       zIndex: Math.round(lerp(30, 20, t)),
     }
   }
 
   const t = Math.min(1, offset - 3)
   return {
-    xPercent: lerp(-128, -155, t),
-    yPercent: lerp(-8, -9.5, t),
-    scale: lerp(0.33, 0.22, t),
-    opacity: lerp(0.24, 0, t),
-    blur: lerp(8.5, 11, t),
+    xPercent: lerp(-130, -162, t),
+    yPercent: lerp(-9, -11, t),
+    scale: lerp(0.42, 0.3, t),
+    opacity: lerp(0.32, 0, t),
+    blur: lerp(2.8, 4, t),
     zIndex: 10,
   }
 }
@@ -103,7 +102,7 @@ export function useRunwayAnimation(options: UseRunwayAnimationOptions) {
         opacity: sample.opacity,
         zIndex: sample.zIndex,
         filter: sample.blur > 0.15 ? `blur(${sample.blur.toFixed(2)}px)` : 'blur(0px)',
-        pointerEvents: Math.abs(i - virtualIndex) < 0.45 ? 'auto' : 'none',
+        pointerEvents: sample.opacity > 0.25 ? 'auto' : 'none',
       })
     }
   }

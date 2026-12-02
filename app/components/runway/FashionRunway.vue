@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
               :asset="scene.asset"
               :scene-number="scene.sceneNumber"
               :collection-name="scene.collectionName"
-              :priority="index < 2"
+              priority
               :active="activeIndex === index"
             />
           </div>

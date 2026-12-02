@@ -64,7 +64,7 @@ const handleKeyDown = (event: KeyboardEvent, index: number) => {
     <div class="hidden items-center gap-2 sm:flex">
       <div class="relative h-[2px] w-16 bg-espresso/15" aria-hidden="true">
         <div
-          class="absolute top-0 left-0 h-full bg-gold transition-[width] duration-100 ease-out"
+          class="absolute top-0 left-0 h-full bg-gold"
           :style="{ width: `${Math.round(progress * 100)}%` }"
         />
       </div>

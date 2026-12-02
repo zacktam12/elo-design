@@ -46,14 +46,10 @@ const railProducts = computed(() =>
         </NuxtLink>
       </div>
 
-      <TransitionGroup
-        tag="div"
-        name="rail-fade"
-        class="mt-4 grid gap-3.5 sm:grid-cols-3 lg:grid-cols-1"
-      >
+      <div class="mt-4 grid gap-3.5 sm:grid-cols-3 lg:grid-cols-1">
         <article
           v-for="product in railProducts"
-          :key="`${lookLabel}-${product.id}`"
+          :key="product.id"
           class="group relative flex items-center gap-3.5 border border-espresso/10 bg-cream/40 p-2.5 transition-colors hover:border-gold/80 lg:items-start"
         >
           <NuxtLink
@@ -119,7 +115,7 @@ const railProducts = computed(() =>
             />
           </button>
         </article>
-      </TransitionGroup>
+      </div>
     </div>
 
     <div class="mt-5 hidden border-t border-espresso/10 pt-3 lg:block">

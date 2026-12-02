@@ -53,7 +53,7 @@ const handleKeyDown = (event: KeyboardEvent, index: number) => {
           class="block h-1.5 transition-all duration-300"
           :class="
             activeIndex === index
-              ? 'w-8 bg-espresso'
+              ? 'w-8 bg-burgundy'
               : 'w-3 bg-espresso/25 group-hover:bg-gold'
           "
         />
